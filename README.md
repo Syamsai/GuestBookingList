@@ -1,70 +1,46 @@
-# Getting Started with Create React App
+# Guest Booking List
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small **React** app that turns guest bookings into a **day-by-day occupancy list**.
 
-## Available Scripts
+Enter a guest name with check-in and check-out dates. The app expands each stay into one entry per date, counting both the check-in and check-out days. If guests overlap on the same date, their names are merged into one entry, and the list is sorted by date.
 
-In the project directory, you can run:
+## How it works
 
-### `npm start`
+1. **`Guest.js`** is the form with the guest name, check-in date and check-out date. The check-out picker won't allow a date before check-in.
+2. **`BookingList.js`**:
+   - `getDatesBetween()` expands a booking into every date from check-in to check-out.
+   - Each new booking is merged with the existing list using `reduce()`, grouped by date. Guests on the same date appear as one comma-separated entry.
+   - The final list is sorted in date order.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Example: Alice books 1–3 Jan, then Bob books 2–4 Jan. The list shows:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Date | Guests |
+|---|---|
+| 1 Jan | Alice |
+| 2 Jan | Bob, Alice |
+| 3 Jan | Bob, Alice |
+| 4 Jan | Bob |
 
-### `npm test`
+## Tech stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- React 18 (hooks: `useState`, `useEffect`)
+- Create React App (`react-scripts`)
+- Jest, with Enzyme snapshot-test experiments (`SampleTest`)
 
-### `npm run build`
+## Getting started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start            # http://localhost:3000
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Script | Description |
+|---|---|
+| `npm start` | Start the development server |
+| `npm test` | Run tests in watch mode |
+| `npm run build` | Build for production into `build/` |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Other files
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `src/SampleTest.js` and `SampleTest.test.js`: practice with Jest and Enzyme snapshot testing.
+- `src/Chrome.js`: a freeCodeCamp functional-programming exercise that models browser windows and tabs.
